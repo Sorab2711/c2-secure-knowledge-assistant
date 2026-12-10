@@ -1,0 +1,18 @@
+services:
+  assistant:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.example
+    environment:
+      ASSISTANT_DOCS_PATH: /app/sample_docs
+      AUDIT_LOG_PATH: /app/data/audit.log
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-anthropic}
+      SKA_LLM_API_KEY: ${SKA_LLM_API_KEY:-}
+      SKA_LLM_BASE_URL: ${SKA_LLM_BASE_URL:-}
+      SKA_LLM_MODEL: ${SKA_LLM_MODEL:-}
+    volumes:
+      - ./data:/app/data

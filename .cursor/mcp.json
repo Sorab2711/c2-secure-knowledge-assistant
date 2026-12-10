@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "secure-knowledge": {
+      "url": "http://127.0.0.1:8000/mcp/",
+      "headers": {
+        "X-API-Key": "${env:SKA_MCP_API_KEY}"
+      }
+    }
+  }
+}
